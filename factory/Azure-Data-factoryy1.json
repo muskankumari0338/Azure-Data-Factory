@@ -1,0 +1,22 @@
+{
+	"name": "Azure-Data-factoryy1",
+	"properties": {
+		"globalParameters": {
+			"email_recepient": {
+				"type": "string",
+				"value": "muskankumari0338@gmail.com"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "4abacba0-6edb-476d-8e77-999e1fd076ac",
+		"tenantId": "94e6b0b1-d5a3-4a4f-8874-7624f9bf684d"
+	}
+}
