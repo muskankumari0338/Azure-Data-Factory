@@ -1,0 +1,77 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "Azure-Data-factoryy1"
+		},
+		"Ls_sql_server_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'Ls_sql_server'"
+		},
+		"LS_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://muskanstorageadls.dfs.core.windows.net/"
+		},
+		"Ls_sql_server_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "serverdataa.database.windows.net"
+		},
+		"Ls_sql_server_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "Demo-sql-db"
+		},
+		"Ls_sql_server_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "demoserver"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "Azure-Data-factoryy1_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"Ls_sql_server_password": {
+						"value": "[parameters('Ls_sql_server_password')]"
+					},
+					"LS_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_properties_typeProperties_url')]"
+					},
+					"Ls_sql_server_properties_typeProperties_server": {
+						"value": "[parameters('Ls_sql_server_properties_typeProperties_server')]"
+					},
+					"Ls_sql_server_properties_typeProperties_database": {
+						"value": "[parameters('Ls_sql_server_properties_typeProperties_database')]"
+					},
+					"Ls_sql_server_properties_typeProperties_userName": {
+						"value": "[parameters('Ls_sql_server_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
